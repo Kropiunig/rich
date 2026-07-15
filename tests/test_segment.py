@@ -90,6 +90,13 @@ def test_set_shape():
         [Segment("Hello"), Segment("     ")],
         [Segment(" " * 10)],
     ]
+    # crop: more input lines than requested height -> truncate to height
+    assert Segment.set_shape(
+        [[Segment("A")], [Segment("B")], [Segment("C")]], 3, 2
+    ) == [
+        [Segment("A"), Segment("  ")],
+        [Segment("B"), Segment("  ")],
+    ]
 
 
 def test_simplify():
